@@ -1,26 +1,26 @@
 {
-  "version": "0.18.3-preview",
+  "version": "0.19.0-preview",
   "downloads": {
     "mac": {
-      "url": "/downloads/Zaudit-Local-0.18.3-arm64-preview.dmg",
-      "sha256": "20347a7327e90d9de6dc829df675e4e3a5bb693e9462948932362afdac2b6e39",
+      "url": "/downloads/Zaudit-Local-0.19.0-arm64-preview.dmg",
+      "sha256": "a7a02d035ed15295b10301078e021adad794e91e037ebc20f5f1d5aad84d9af8",
       "label": "Mac Apple Silicon early access",
-      "bytes": 10451481,
-      "version": "0.18.3",
+      "bytes": 10462772,
+      "version": "0.19.0",
       "architectures": [
         "arm64"
       ]
     },
     "windows": {
-      "url": "https://github.com/ZauditAI/zaudit-web/releases/download/windows-0.18.2/Zaudit-Local-0.18.2-Windows-x64-Setup.exe",
-      "sha256": "f7983c89f2ccf5ce3210fb9ee5ce3c988a3965e9d62366d95922d7eb13ede6d1",
-      "bytes": 61890661,
+      "url": "https://github.com/ZauditAI/zaudit-web/releases/download/windows-0.19.0/Zaudit-Local-0.19.0-Windows-x64-Setup.exe",
+      "sha256": "77a7fb04d2bcca51b593f112493e4604152bec1bfd41ba6ab94b48c901bd9f6e",
+      "bytes": 62021327,
       "label": "Windows x64",
       "architectures": [
         "x64"
       ],
       "authenticode": false,
-      "version": "0.18.2"
+      "version": "0.19.0"
     }
   },
   "gateway": "https://zaudit-gateway-production.up.railway.app",
