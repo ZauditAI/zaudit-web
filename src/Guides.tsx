@@ -24,9 +24,16 @@ export default function Guides({path,download}:{path:string;download:()=>void}){
  </section>
  <section className="guide-section">
   <h2>GST and TDS on stock invoices</h2>
-  <p>In INR books, choose <strong>Invoices &amp; bills → New stock invoice</strong>. Enter prices before tax. Under <strong>Taxation</strong>, choose CGST plus SGST, IGST, TDS or a combination. Enter the total GST rate and any TDS rate. Zaudit applies both to the subtotal after discounts and splits local GST equally.</p>
+  <p>In INR books, choose <strong>Invoices &amp; bills → New stock invoice</strong>. Enter prices before tax. Under <strong>Taxation</strong>, choose CGST plus SGST, IGST, TDS or a combination. Enter the default GST and TDS rates that apply. Zaudit calculates tax after discounts and splits local GST equally between CGST and SGST.</p>
+  <p>For different rates on the same invoice, go back to the items. Leave a rate blank to use the default, enter a different rate to override it, or enter 0 to skip that tax on that item. For example, if most items have 18% GST and one has 5%, set the default to 18 and enter 5 on that item.</p>
   <p>Select a separate ledger for each tax. For sales, use Liability for output GST and Asset for TDS receivable. For purchases, use Asset for input GST and Liability for TDS payable. Create any missing ledgers under <strong>Ledgers → Create ledger</strong> before starting.</p>
-  <p>Choose <strong>Review stock invoice</strong> and check each amount and the net due before posting. Each invoice uses one set of rates. To correct a taxed invoice, reverse it in full and re-enter it. Partial returns are available for untaxed stock invoices.</p>
+  <p>Choose <strong>Review stock invoice</strong> and check each amount and the net due before posting.</p>
+ </section>
+ <section className="guide-section">
+  <h2>Return part of a taxed invoice</h2>
+  <p>Open <strong>Invoices &amp; bills → Return goods</strong>. Choose the original sale or purchase, enter a return reference and date, then fill in only the quantities being returned. Check the location, enter a reason and, for a purchase, select the expense ledger for any difference in stock value.</p>
+  <p>Choose <strong>Review goods return</strong>. Check the GST, TDS and net credit, then choose <strong>Post goods return</strong>. Zaudit updates stock and creates a credit note for a sale or a debit note for a purchase. The final return includes any rounding difference.</p>
+  <p>Choose <strong>Apply credit</strong> to reduce an unpaid bill or <strong>Refund a credit</strong> to record a refund. For example, returning half of a ₹100 line with 5% GST and no TDS creates a ₹52.50 note.</p>
  </section>
  <section className="guide-section"><h2>Check your books</h2><p>In <strong>Day book</strong>, open an entry to see both sides. Choose <strong>Period</strong> to change the dates. Use <strong>Trial balance</strong> for ledger balances, <strong>Profit &amp; loss</strong> for income and expenses, or <strong>Balance sheet</strong> for assets and liabilities. Choose <strong>Export CSV</strong> on a report to save a copy.</p></section>
  <section className="guide-section"><h2>Payroll and GST on Windows</h2><p>Under <strong>Overview → Monthly payroll</strong>, choose a month and start a new pay run. Enter each employee’s earnings and deductions, review the amounts and post to create payslips. You supply the statutory deduction amounts.</p><p>Choose <strong>File → Compare GSTR-1 with sales</strong> to check the dates, references and gross totals in a prepared B2B JSON file. Review the results before filing through the GST portal.</p></section>
