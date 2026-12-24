@@ -14,15 +14,15 @@ export default function DesktopDownloads({ release, close }: { release: DesktopR
   ];
   return <>
     <h2>Download Zaudit</h2>
+    {release && <p>Version {release.version.split('-')[0]} · Early access</p>}
     <div className="download-list">{rows.map(({key,item,title,detail,icon:Icon}) =>
       <div className="download-row" key={key}><Icon/><div><strong>{title}</strong><span>{detail} · {(item.bytes / 1_000_000).toFixed(1)} MB</span></div>
         <a className="button small" href={item.url} download>Download {key === 'mac' ? 'DMG' : 'EXE'} <Download size={15}/></a>
       </div>)}</div>
-    {!rows.length && <p>The download list is unavailable. Please reopen this page.</p>}
-    {windows && <p><strong>Windows</strong> — Run setup, then open Zaudit Local from Start. This early-access installer may show an unknown-publisher warning.</p>}
-    {mac && <p><strong>Mac</strong> — Open the disk image and drag Zaudit Local to Applications. {release?.notarized ? 'The app is signed and notarized.' : 'Apple notarization is pending. macOS may prevent the app from opening.'}</p>}
-    <p>Create a company to start keeping books offline. For AI, open AI assistance and sign in with an invited account. <a href="mailto:vaibhavmaloopm@gmail.com?subject=Try%20Zaudit%20AI">Request AI access</a>.</p>
-    <p><a href="#/start" onClick={close}>Read the setup and first-entry guide →</a></p><details><summary>What works today</summary><p>Supplier details, ledger editing, vouchers, HSN / SAC codes, item-level GST and TDS, partial goods returns, partial payments, bank reconciliation, financial reports, CSV exports and local backups. AI can prepare and review accounting workflows. Mac and Windows can import ledger history from supported Tally company ZIPs. Windows also supports manual monthly pay runs. GST filing is handled on the GST portal.</p></details>
+    {!rows.length && <p>Can’t see the downloads? Refresh the page.</p>}
+    {windows && <p><strong>Windows</strong> — Run setup, then open Zaudit Local from Start. Windows may flag the unsigned installer.</p>}
+    {mac && <p><strong>Mac</strong> — Open the disk image and drag Zaudit Local to Applications. {release?.notarized ? 'The app is signed and notarized.' : 'Apple hasn’t notarized this version, so macOS may block it.'}</p>}
+    <p><a href="#/start" onClick={close}>Installation guide</a> · <a href="#/imports/tally" onClick={close}>Import from Tally</a></p>
     {!!rows.length && <details><summary>Verify your download</summary>{rows.map(({key,item,title}) =>
       <div className="checksum" key={key}><strong>{title} · SHA-256</strong><code>{item.sha256}</code><button className="text-button" onClick={async()=>{await navigator.clipboard.writeText(item.sha256);setCopied(key)}}>{copied===key?'Copied':'Copy checksum'}</button></div>
     )}</details>}
