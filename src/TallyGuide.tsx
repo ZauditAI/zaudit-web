@@ -10,7 +10,7 @@ export default function TallyGuide({download}: {download: () => void}) {
     </section>
 
     <section className="guide-section">
-      <h2>2. Make a ZIP of one company</h2>
+      <h2>2. Make a ZIP of the company folder</h2>
       <p>If the company is open in Tally, have everyone close it so the files are copied together. Copy the whole company folder to your Desktop. Keep the original in place.</p>
       <p><strong>Windows:</strong> Right-click the copied folder and choose <strong>Compress to ZIP file</strong> or <strong>Send to → Compressed (zipped) folder</strong>.</p>
       <p><strong>Mac:</strong> In Finder, Control-click the copied folder and choose <strong>Compress</strong>. A file ending in <code>.zip</code> appears beside it. If you made the ZIP on a different computer, copy it to the one running Zaudit.</p>
@@ -25,6 +25,7 @@ export default function TallyGuide({download}: {download: () => void}) {
     <section className="guide-section">
       <h2>4. Import the ZIP</h2>
       <p>In the Zaudit desktop app, choose <strong>File → Import Tally voucher history…</strong>. On Mac, the File menu is at the top of your screen. Select the ZIP you saved and click <strong>Open</strong>.</p>
+      <p>If the ZIP contains multiple supported company folders, choose the folder you want and click <strong>Review selected company</strong>. Check the folder number against your source. Repeat for each company.</p>
       <p><strong>Mac:</strong> Enter a name you’ll recognise and click <strong>Import company</strong>. <strong>Windows:</strong> A list of the source entries opens in your browser. Switch back to Zaudit and click <strong>Yes</strong>.</p>
       <p>Zaudit creates a separate company in Indian rupees. Importing the same ZIP again opens the same set of books without adding duplicate entries.</p>
     </section>
@@ -45,7 +46,7 @@ export default function TallyGuide({download}: {download: () => void}) {
     <section className="guide-section">
       <h2>If you get stuck</h2>
       <p><strong>No import option?</strong> Install the latest version of Zaudit Local and reopen the app.</p>
-      <p><strong>ZIP rejected?</strong> Check that the three files in step 1 are together in one folder inside the ZIP. If the archive contains several companies, make a ZIP of just the one you want. If Zaudit still shows an error, send us the message and your app version. Keep your company files private.</p>
+      <p><strong>ZIP rejected?</strong> Check that the three files in step 1 are together in one folder inside the ZIP. The ZIP can be up to 256 MB. Each of the three required files can be up to 64 MB. Keep each company in its own folder. Avoid nested ZIP files and password protection. Never split a data file. If Zaudit still shows an error, send us the message and your app version. Keep your company files private.</p>
       <a href="mailto:vaibhavmaloopm@gmail.com?subject=Help%20importing%20Tally%20books">Email for import help →</a>
     </section>
   </>;

@@ -31,3 +31,11 @@
 @media(max-width:370px){.product-sidebar svg{display:none}.product-content td,.product-content th{font-size:10px;padding:10px 2px}}
 
 .hero-copy>p{text-wrap:pretty}
+
+.manual-steps{padding-left:1.35em}
+.manual-steps li{padding-left:.35rem;margin:1.25rem 0;line-height:1.65}
+.manual-steps li::marker{font-weight:600}
+.manual-example{margin:1rem 0 1.5rem;border:1px solid var(--line);border-radius:8px;background:white;overflow:hidden}
+.manual-example summary{padding:14px 16px;color:var(--green);font-size:15px;line-height:1.45;cursor:pointer}
+.manual-example img{display:block;width:100%;max-width:640px;margin:auto;height:auto}
+.manual-example a{display:block;padding:0 10px 10px;cursor:zoom-in}

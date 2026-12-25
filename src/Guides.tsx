@@ -8,6 +8,10 @@ const prep:Record<string,[string,string][]>={
  '/imports/other':[['Choose the period','Decide whether you need opening balances or full transaction history. Keep access to your old system.'],['Export the records','Gather the chart of accounts, customers, suppliers, invoices, payments and financial reports as of the same date. Keep inventory and tax details with the original books.'],['Check your exports','Check that the exported totals match the reports in your old software.']]
 };
 export const guideTitle=(path:string)=>links.find(x=>x[0]===path)?.[1]||'Page not found';
+function Example({image,label}:{image:string;label:string}){
+ const src='/manual/'+image+'.png';
+ return <details className="manual-example"><summary>View screenshot · {label}</summary><a href={src} target="_blank" rel="noreferrer"><img loading="lazy" src={src} alt={label}/></a></details>
+}
 export default function Guides({path,download}:{path:string;download:()=>void}){
  const [query,setQuery]=useState('');const title=guideTitle(path);
  return <div className="guide-layout wrap"><aside className="guide-nav"><span className="eyebrow">GUIDES</span>{links.map(([url,label])=><a key={url} aria-current={url===path?'page':undefined} href={'#'+url}>{label}</a>)}<a className="guide-contact" href={contact}>Ask for help ↗</a></aside><article className="guide-content"><h1>{title}</h1>
@@ -17,22 +21,45 @@ export default function Guides({path,download}:{path:string;download:()=>void}){
   <section className="guide-section"><h2>Open your books</h2><p>For new books, choose <strong>New company</strong>. Enter your business name, currency and financial year. You can work offline without signing in.</p><p>Already have Tally data? On Mac or Windows, start from the File menu with your company ZIP. Zaudit creates a separate company for the import. <a href="#/imports/tally">Follow the Tally import guide →</a></p></section>
   <section className="guide-section"><h2>Record your first payment</h2><p>If you paid ₹500 in cash for stationery, open <strong>Ledgers</strong>. Create Cash under Asset and Stationery under Expense if you need them.</p><p>Press <kbd>F5</kbd> for Payment. Check the date, debit Stationery ₹500 and credit Cash ₹500. Review the voucher, then choose <strong>Post voucher</strong>. Open <strong>Day book</strong> to see the entry.</p><a href="#/daily">Invoices, reports and backups →</a></section>
   <section className="guide-section"><h2>Use AI assistance</h2><p><a href="mailto:vaibhavmaloopm@gmail.com?subject=Try%20Zaudit%20AI">Request an invitation by email</a>. Use the private link in your invitation email to choose a password. Connect to the internet, open <strong>AI assistance</strong> and sign in with that email and password. Start with a test company. AI sends your request and relevant accounting records to online services. Try “Pay ₹500 for stationery from Cash and show me the Cash ledger.” Check the company, date, amounts and ledgers before approving.</p></section></>}
- {path==='/daily'&&<><section className="guide-section"><h2>Invoices and payments</h2><p>Open <strong>Invoices &amp; bills</strong> to record a sale or purchase with a due date. Record the payment against its bill. Use <strong>Outstanding bills</strong> to check the amount still due after a partial payment.</p></section>
+ {path==='/daily'&&<>
+ <p className="lead">Follow the steps below in Zaudit Local 0.22 or later. Open any screenshot to see the example with sample data.</p>
+ <section className="guide-section">
+  <h2>Correct a posted stock invoice</h2>
+  <ol className="manual-steps">
+   <li>Open <strong>Invoices &amp; bills</strong> and click the invoice reference. You can also open the purchase or sale from <strong>Day book</strong>, the ledger, or <strong>Inventory → Movements → Ledger entry</strong>.
+    <Example image="invoice" label="Find Edit invoice and Cancel invoice"/></li>
+   <li>Choose <strong>Edit invoice</strong>. Enter a reason, check the new reference and correct the entry. For example, change the quantity from 2 to 3. Choose <strong>Review stock invoice</strong>.</li>
+   <li>Check the old and new references, quantity, tax and net due. In this example, three items at ₹100 plus ₹54 IGST bring the total to ₹354. Choose <strong>Post stock invoice</strong>. Zaudit reverses the original and posts the replacement together.
+    <Example image="review" label="Review the corrected purchase"/></li>
+   <li>To cancel a duplicate without replacing it, choose <strong>Cancel invoice</strong> instead. Check the date, enter the reason and choose <strong>Confirm cancellation</strong>. The bill, stock and ledger entries reverse together. The original stays in the history.
+    <Example image="cancel" label="Cancel a duplicate purchase"/></li>
+  </ol>
+  <p>If a payment, goods return or later stock movement depends on this invoice, check those entries first. Only reverse them if you intend to undo them too. Keep a backup before making corrections.</p>
+ </section>
+ <section className="guide-section"><h2>Invoices and payments</h2><p>Open <strong>Invoices &amp; bills</strong> to record a sale or purchase with a due date. Record the payment against its bill. Use <strong>Outstanding bills</strong> to check the amount still due after a partial payment.</p></section>
  <section className="guide-section">
   <h2>Item codes and ledger changes</h2>
   <p>Choose <strong>Inventory → New item</strong> and enter the HSN or SAC code, including any leading zeros. Open <strong>Item codes</strong> to check the saved code.</p>
-  <p>Under <strong>Ledgers</strong>, find the ledger and choose <strong>Alter ledger</strong>. Edit the name, group or vendor details and choose <strong>Save changes</strong>. For an unused ledger, you can change the category and choose a matching group or <strong>Ungrouped</strong>. If entries, stock or banking already use the category, create a separate ledger for future entries to keep past reports intact.</p>
+  <Example image="item" label="Enter an item code"/>
+  <p>Open <strong>Ledgers → Alter ledger</strong>. Change the name, group or contact details and choose <strong>Save changes</strong>.</p>
+  <p>To move a ledger from Asset to Expense, change <strong>Accounting category</strong> and select a matching group or <strong>Ungrouped</strong>. If the ledger has entries, enter a reason. Check earlier reports after saving because the change applies to past entries too.</p>
+  <p>If the category is locked, read the reason below it. Choose <strong>Open linked entry</strong> when available. In the example, Zaudit requires an Asset ledger for input IGST. To change the purchase clearing ledger, edit the invoice and select an Expense ledger there. For a separate expense, create a new ledger.</p>
+  <Example image="ledger" label="Open an entry linked to a ledger"/>
  </section>
  <section className="guide-section">
   <h2>Create a supplier during a purchase</h2>
   <p>Open <strong>Invoices &amp; bills → New stock invoice</strong>, choose <strong>Purchase</strong> and click <strong>+ Create supplier</strong> beside the supplier field. You can also press <strong>Alt+C</strong> while that field is selected. For sales, choose <strong>+ Create customer</strong>.</p>
   <p>Enter the name. Expand the sections for address and contact information, GST registration, GSTIN, PAN or bank details as needed. Choose <strong>Create ledger</strong> to select the new party and return to the invoice with your entries intact. These details are saved in the local books and backups. Keep backups private.</p>
+  <p>Under <strong>GST registration and PAN</strong>, use the effective date on the supplier’s GST certificate. Leave it blank if you don’t know it. The date you created the ledger is unrelated.</p>
+  <p>If a warning appears, compare all 15 GSTIN characters with the certificate and check that the PAN matches. Zaudit checks the format and checksum offline. It cannot confirm that a registration is active or belongs to this supplier.</p>
+  <Example image="supplier" label="Supplier GSTIN, PAN and registration date"/>
  </section>
  <section className="guide-section">
   <h2>GST and TDS on stock invoices</h2>
   <p>In INR books, choose <strong>Invoices &amp; bills → New stock invoice</strong>. Enter prices before tax. Under <strong>Taxation</strong>, choose CGST plus SGST, IGST, TDS or a combination. Enter the default GST and TDS rates that apply. Zaudit calculates tax after discounts and splits local GST equally between CGST and SGST.</p>
   <p>For different rates on the same invoice, go back to the items. Leave a rate blank to use the default, enter a different rate to override it, or enter 0 to skip that tax on that item. For example, if most items have 18% GST and one has 5%, set the default to 18 and enter 5 on that item.</p>
   <p>Select a separate ledger for each tax. For sales, use Liability for output GST and Asset for TDS receivable. For purchases, use Asset for input GST and Liability for TDS payable. Use the create button below a tax field to add a missing tax ledger without leaving your invoice.</p>
+  <Example image="tax" label="Set the default IGST rate and ledger"/>
   <p>Choose <strong>Review stock invoice</strong> and check each amount and the net due before posting.</p>
  </section>
  <section className="guide-section">
