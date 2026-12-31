@@ -40,7 +40,7 @@ export default function App(){
   <div className="faq-list">{[
    ['Do I need an account?', 'You can keep your books for free without signing in. Only AI assistance requires an account and an internet connection.'],
    ['Where does Zaudit save my data?', 'Your books stay on your computer. Save backups on a separate drive. If you use AI, Zaudit sends your request and the relevant records to its AI providers.'],
-   ['What can I import from Tally?', <>You can import ledger and voucher entries from a supported .1800 company ZIP. The import excludes bill settlements, stock movements, GST details and edit history. <a href="#/imports/tally">See the import instructions</a>.</>],
+   ['What can I import from Tally?', <>Choose a supported .1800 company folder, a file inside it or a ZIP. Zaudit imports ledger groups, opening balances and voucher entries. Bill allocations, stock movements, GST return details and edit history stay in Tally. <a href="#/imports/tally">See the import instructions</a>.</>],
    ['Can I record GST and TDS?', 'Yes. You can set GST and TDS rates for each item on a stock invoice. You still need to file returns on the GST portal.'],
    ['How does payroll work?', 'On Windows, enter each employee’s earnings and deductions to create payslips. You calculate statutory deductions yourself.'],
    ['How do I try the AI features?', <>You can ask Zaudit to check a balance or prepare an entry. You review changes before they’re posted. <a href="mailto:vaibhavmaloopm@gmail.com?subject=Try%20Zaudit%20AI">Email us for an invitation</a>.</>]
